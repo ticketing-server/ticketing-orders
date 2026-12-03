@@ -1,1 +1,2 @@
-export * from './ticket-projection.interface.js'
+export * from './order.interface.js'
+export * from './ticket.interface.js'

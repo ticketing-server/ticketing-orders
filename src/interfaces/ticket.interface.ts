@@ -1,7 +1,7 @@
 /**
  * Representa la proyección de un ticket utilizada por el sistema de órdenes.
  */
-export interface TicketProjection {
+export interface Ticket {
   /** Identificador único del ticket. */
   _id: string
   /** Título del ticket. */
