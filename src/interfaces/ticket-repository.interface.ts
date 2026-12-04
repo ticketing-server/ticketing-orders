@@ -3,7 +3,7 @@ import type { TicketDto } from '../dto/ticket.dto.js'
 /**
  * Define las operaciones disponibles para consultar tickets.
  */
-export interface TicketRepository {
+export interface ITicketRepository {
   /**
    * Busca un ticket por su identificador.
    *

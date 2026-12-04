@@ -7,7 +7,7 @@ import type { OrderDto } from '../types/order-dto.type.js'
 /**
  * Contrato para las operaciones de consulta y modificación de pedidos.
  */
-export interface OrderRepository {
+export interface IOrderRepository {
   /**
    * Crea un pedido.
    * @param input Datos del pedido que se va a crear.
