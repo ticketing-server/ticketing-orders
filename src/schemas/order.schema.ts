@@ -54,6 +54,15 @@ export const orderResponseSchema = z.object({
   updatedAt: z.iso.datetime(),
 })
 
+export const errorResponseSchema = z.object({
+  errors: z.array(
+    z.object({
+      message: z.string(),
+      field: z.string().optional(),
+    }),
+  ),
+})
+
 /** Datos validados necesarios para crear una orden. */
 export type CreateOrderInput =
   z.infer<typeof createOrderSchema>
