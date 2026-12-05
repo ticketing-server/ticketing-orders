@@ -1,56 +1,12 @@
 import {
-  BadRequestError,
-  NotAuthorizedError,
+  validateRequest
 } from '@ticketing-server/common'
 import type { RequestHandler } from 'express'
 import { Router } from 'express'
 import { ORDER_ROUTES_PATH } from '../constants/order-routes-path.const.js'
 import type { OrderController } from '../controllers/order.controller.js'
+import { requireAuth } from '../middlewares/require-auth.middleware.js'
 import { createOrderSchema } from '../schemas/order.schema.js'
-
-/**
- * Verifica que exista un usuario autenticado en la solicitud.
- *
- * @param req Solicitud entrante que contiene el usuario autenticado.
- * @param _res Respuesta de Express; no se utiliza en este middleware.
- * @param next Función para continuar con el siguiente middleware.
- * @throws {NotAuthorizedError} Cuando no existe un usuario autenticado.
- */
-const requireAuth: RequestHandler = (req, _res, next) => {
-  if (!req.currentUser) {
-    throw new NotAuthorizedError()
-  }
-
-  next()
-}
-
-/**
- * Valida y normaliza los datos recibidos para crear una orden.
- *
- * @param req Solicitud entrante cuyo cuerpo será reemplazado por los datos validados.
- * @param _res Respuesta de Express; no se utiliza en este middleware.
- * @param next Función para continuar con el siguiente middleware.
- * @throws {BadRequestError} Cuando el cuerpo no cumple con el esquema de creación.
- */
-const validateCreateOrder: RequestHandler = (
-  req,
-  _res,
-  next,
-) => {
-  const result = createOrderSchema.safeParse(req.body)
-
-  if (!result.success) {
-    throw new BadRequestError(
-      result.error.issues
-        .map((issue) => issue.message)
-        .join(', '),
-    )
-  }
-
-  req.body = result.data
-
-  next()
-}
 
 /**
  * Crea y configura el enrutador HTTP para gestionar las órdenes.
@@ -75,7 +31,7 @@ export const createOrderRouter = (
   router.post(
     ORDER_ROUTES_PATH.ROOT,
     validateOrigin,
-    validateCreateOrder,
+    validateRequest(createOrderSchema),
     orderController.createOrder,
   )
 
